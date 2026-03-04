@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>DentaLevel - Әкімшілік панель</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Denta<span>level</span></div>
+        <nav>
+            <ul>
+    <li><a href="index.html">Басты бет</a></li>
+    <li><a href="doctors.html">Дәрігерлер</a></li>
+    <li><a href="services.html">Қызметтер</a></li>
+    <li><a href="prices.html">Бағалар</a></li>
+    <li><a href="contacts.html">Байланыс</a></li>
+</ul>
+        </nav>
+        <a href="#" class="btn-auth">Шығу</a> </header>
+
+    <div class="admin-panel-container">
+        <h2>Келіп түскен өтінімдер тізімі</h2>
+        <table class="admin-table" id="orderTable">
+            <thead>
+                <tr>
+                    <th>Аты-жөні</th>
+                    <th>Телефон</th>
+                    <th>Дәрігер</th>
+                    <th>Уақыты</th>
+                    <th>Статус</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+
+    <script>
+        async function loadOrders() {
+            const res = await fetch('http://localhost:3000/api/admin');
+            const data = await res.json();
+            const tableBody = document.querySelector('#orderTable tbody');
+            tableBody.innerHTML = ''; // Ескі деректерді өшіру
+
+            data.forEach(item => {
+                const row = `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>${item.phone}</td>
+                        <td>${item.doctor}</td>
+                        <td>${new Date(item.date).toLocaleString('kk-KZ')}</td>
+                        <td>${item.status}</td>
+                    </tr>`;
+                tableBody.innerHTML += row;
+            });
+        }
+        loadOrders();
+        // Жаңа деректерді автоматты түрде жаңартып отыру үшін (мысалы, әр 10 секунд сайын)
+        setInterval(loadOrders, 10000); 
+    </script>
+</body>
+</html>

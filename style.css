@@ -1,0 +1,302 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Montserrat:wght@400;500;700&display=swap');
+
+:root {
+    --bg-light: #f4f9ff;
+    --text-dark: #2d3436;
+    --primary-blue: #0984e3;
+    --accent-green: #BEEB9F; /* Батырмаларға */
+    --soft-gray: #e0eaf3;
+    --card-radius: 25px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif; /* Негізгі шрифт */
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding: 0; /* Барлық жерден 20px padding алып тастаймыз */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header */
+header {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo { font-size: 28px; font-weight: 800; color: var(--primary-blue); letter-spacing: -1px; }
+.logo span { color: var(--text-dark); }
+
+nav ul { display: flex; list-style: none; gap: 35px; }
+nav a { text-decoration: none; color: #555; font-weight: 500; font-size: 16px; transition: 0.3s; }
+nav a:hover { color: var(--primary-blue); }
+
+.btn-auth {
+    background: none; border: 1px solid var(--primary-blue);
+    color: var(--primary-blue); padding: 8px 18px; border-radius: 50px;
+    font-weight: 600; transition: 0.3s;
+}
+.btn-auth:hover { background: var(--primary-blue); color: white; }
+
+/* General Buttons */
+.btn-green {
+    background: var(--accent-green); color: var(--text-dark);
+    padding: 14px 30px; border-radius: 50px; text-decoration: none;
+    font-weight: 700; display: inline-block; transition: 0.3s;
+    box-shadow: 0 8px 20px rgba(190, 235, 159, 0.4);
+}
+.btn-green:hover { background: #d0f7b9; transform: translateY(-3px); }
+
+/* Bento Cards - Суреттегідей жұмсақ блоктар */
+.bento-card {
+    background: white;
+    border-radius: var(--card-radius);
+    padding: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+    border: 1px solid rgba(255,255,255,0.8); /* Жұмсақ шекара */
+    overflow: hidden; /* Ішіндегі элементтер шығып кетпес үшін */
+}
+
+/* Hero Section (Басты баннер) - Тек index.html үшін */
+.hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 5%; /* Беттің бүйірлерінен кішкене бос орын */
+    gap: 30px; /* Блоктар арасындағы аралық */
+    max-width: 1400px;
+    margin: 30px auto;
+}
+
+.hero-main-card {
+    flex: 2; /* Үлкендеу */
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: white;
+    padding: 40px;
+}
+.hero-main-card h1 { font-size: 48px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+.hero-main-card h1 span { color: var(--primary-blue); }
+.hero-main-card p { font-size: 18px; color: #555; margin-bottom: 30px; }
+
+.client-mini-card {
+    display: flex; align-items: center; gap: 10px; margin-top: 30px;
+    font-weight: 500; color: #666;
+}
+.client-mini-card img { width: 80px; height: 30px; object-fit: cover; border-radius: 50px; } /* Аватарлар үшін */
+
+.hero-image-card {
+    flex: 1; /* Кішірек */
+    position: relative;
+    background: url('./images/girl-smile.png') no-repeat center bottom / cover; /* Қыздың фотосы */
+    min-height: 450px;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end; /* Төменгі жағына орналастыру */
+    justify-content: center;
+}
+
+.promo-badge {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+/* Section Title */
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    font-weight: 700;
+    margin-bottom: 80px;
+    padding-top: 50px;
+}
+
+/* Doctors Section */
+.doctors-section {
+    padding: 80px 5%;
+    background-color: var(--bg-light);
+}
+
+.doctors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.doctor-card {
+    @extend .bento-card; /* Bento стилін мұра етіп аламыз */
+    padding: 0; /* Bento card padding-ін алып тастаймыз */
+    text-align: center;
+    overflow: hidden;
+}
+
+.doctor-card img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-top-left-radius: var(--card-radius);
+    border-top-right-radius: var(--card-radius);
+}
+
+.dr-info {
+    padding: 25px;
+}
+
+.dr-info h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: var(--text-dark);
+}
+
+.dr-info p {
+    color: var(--primary-blue);
+    font-weight: 600;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.btn-select-doctor {
+    background: var(--primary-blue);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.btn-select-doctor:hover { background: #74b9ff; transform: translateY(-3px); }
+
+/* Booking Form */
+.booking-container {
+    max-width: 600px;
+    margin: 80px auto;
+    padding: 40px;
+    border-radius: var(--card-radius);
+    background: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+.booking-container h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: var(--text-dark);
+}
+
+.booking-container input,
+.booking-container select {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid var(--soft-gray);
+    border-radius: 12px;
+    font-size: 16px;
+    color: #444;
+}
+
+.booking-container input:focus,
+.booking-container select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(9, 132, 227, 0.1);
+}
+
+.booking-container button {
+    width: 100%;
+    padding: 15px;
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.booking-container button:hover {
+    background: #74b9ff;
+    box-shadow: 0 8px 20px rgba(9, 132, 227, 0.3);
+}
+
+/* Admin Panel */
+.admin-panel-container {
+    max-width: 1400px;
+    margin: 80px auto;
+    padding: 40px;
+    background: white;
+    border-radius: var(--card-radius);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+}
+
+.admin-panel-container h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: var(--text-dark);
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: separate; /* Шекаралардың арасын ашу үшін */
+    border-spacing: 0 10px; /* Қатарлар арасындағы аралық */
+}
+
+.admin-table th, .admin-table td {
+    padding: 15px;
+    text-align: left;
+    border: none;
+}
+
+.admin-table th {
+    background-color: var(--primary-blue);
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+
+.admin-table tbody tr {
+    background-color: #fcfdff; /* Әр қатардың фоны ашық түсті */
+    border-radius: 10px; /* Қатарлардың бұрыштары дөңгеленген */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.02); /* Жеңіл көлеңке */
+    transition: 0.2s;
+}
+
+.admin-table tbody tr:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+}
+
+/* Сұрақ: неге @extend қолданылмайды? */
+/* CSS-тің өзінде @extend жоқ, ол Sass/Less сияқты препроцессорларда болады. */
+/* Сондықтан .doctor-card-қа bento-card стилін қолмен көшіріп қосу керек */

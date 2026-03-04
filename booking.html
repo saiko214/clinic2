@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>DentaLevel - Қабылдауға жазылу</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Denta<span>level</span></div>
+        <nav>
+            <ul>
+    <li><a href="index.html">Басты бет</a></li>
+    <li><a href="doctors.html">Дәрігерлер</a></li>
+    <li><a href="services.html">Қызметтер</a></li>
+    <li><a href="prices.html">Бағалар</a></li>
+    <li><a href="contacts.html">Байланыс</a></li>
+</ul>
+        </nav>
+        <a href="booking.html" class="btn-auth">Жазылу</a>
+    </header>
+
+    <div class="booking-container">
+        <h2>Қабылдауға жазылу</h2>
+        <form id="bookingForm">
+            <input type="text" id="name" placeholder="Аты-жөніңіз" required>
+            <input type="tel" id="phone" placeholder="Телефон (+7 xxx) xxx-xx-xx" required>
+            
+            <select id="doctorSelect">
+                <option value="">Дәрігерді таңдаңыз</option>
+                <option value="Досбол Сапаров">Досбол Сапаров (Хирург)</option>
+                <option value="Айша Мұратқызы">Айша Мұратқызы (Терапевт)</option>
+                <option value="Ерлан Қанатұлы">Ерлан Қанатұлы (Балалар стом.)</option>
+            </select>
+            
+            <input type="datetime-local" id="date" required>
+            <button type="button" onclick="sendData()">Жазылуды растау</button>
+        </form>
+    </div>
+    
+    <script src="script.js"></script> </body>
+</html>
